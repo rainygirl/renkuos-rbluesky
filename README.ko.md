@@ -1,0 +1,46 @@
+# R Bluesky
+
+[English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md)
+
+Bluesky 웹 앱과 같은 모습의 Haiku용 네이티브 Bluesky 클라이언트예요.
+
+![R Bluesky](docs/screenshot.png)
+
+## pkgman으로 설치
+
+32비트 x86 Haiku(x86_gcc2)에서:
+
+```sh
+pkgman add-repo https://pkgman.rainygirl.com/x86_gcc2
+pkgman install rbluesky_x86
+```
+
+설치 후 Deskbar -> Applications에서 **R Bluesky**를 실행하세요. 패키지에 Inter 글꼴이
+들어 있어요. 글자가 여전히 Noto Sans로 보이면 한 번 로그아웃하거나 재부팅하세요.
+
+`pkgman add-repo`가 `Operation not supported`로 실패하면 그 이미지의 네트워크 킷에
+TLS가 없는 거예요. `http://pkgman.rainygirl.com/x86_gcc2`를 쓰세요.
+R Bluesky 자체는 Bluesky에 접속하려면 TLS가 필요해요.
+
+## 소스에서 설치
+
+Haiku 기기에서:
+
+```sh
+./install.sh              # 빌드, 글꼴 설치, Deskbar 메뉴와 바탕화면 아이콘
+./install.sh --uninstall  # 제거
+```
+
+핸들과 앱 비밀번호(bsky.app -> 설정 -> 개인정보 및 보안 -> 앱 비밀번호)로 로그인하세요.
+이모지를 보려면 `noto_emoji`도 설치하세요.
+
+## AI 사용 고지
+
+R Bluesky의 일부는 AI 코딩 도구(Anthropic Claude)의 도움을 받아 개발했어요.
+모든 코드는 작성자가 검토하고 테스트했어요.
+
+## 라이선스
+
+MIT. 아이콘과 디자인 토큰은 Bluesky social-app(MIT), 글꼴은 Inter(SIL OFL 1.1)예요.
+[NOTICE](NOTICE)를 보세요. Bluesky와 나비 로고는 Bluesky Social PBC의 상표이고, 이 앱은
+비공식 클라이언트예요. 개발 기록은 [AGENTS.md](AGENTS.md)에 있어요.
