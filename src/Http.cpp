@@ -1,15 +1,12 @@
 #include "Http.h"
 
-#include <NetworkAddress.h>
-#include <SecureSocket.h>
-#include <Socket.h>
+#include "Transport.h"
 
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <strings.h>
 
-static const bigtime_t kTimeout = 30000000;
 static const size_t kMaxBody = 32 * 1024 * 1024;
 
 
@@ -45,7 +42,7 @@ ParseUrl(const std::string& url, bool& tls, std::string& host, int& port,
 
 HttpClient::HttpClient()
 	:
-	fSocket(nullptr),
+	fTransport(nullptr),
 	fPort(0),
 	fTls(false)
 {
@@ -61,8 +58,8 @@ HttpClient::~HttpClient()
 void
 HttpClient::Close()
 {
-	delete fSocket;
-	fSocket = nullptr;
+	delete fTransport;
+	fTransport = nullptr;
 	fPending.clear();
 }
 
@@ -71,26 +68,17 @@ bool
 HttpClient::_Connect(bool tls, const std::string& host, int port,
 	std::string& error)
 {
-	if (fSocket != nullptr && fTls == tls && fHost == host && fPort == port
-		&& fSocket->IsConnected())
+	if (fTransport != nullptr && fTls == tls && fHost == host && fPort == port
+		&& fTransport->IsConnected())
 		return true;
 
 	Close();
-	BNetworkAddress address(host.c_str(), port);
-	if (address.InitCheck() != B_OK) {
-		error = "Could not resolve " + host;
+	Transport* transport = Transport::Create(tls);
+	if (!transport->Connect(host, port, error)) {
+		delete transport;
 		return false;
 	}
-	BSocket* socket = tls ? new BSecureSocket : new BSocket;
-	status_t status = socket->Connect(address, kTimeout);
-	if (status != B_OK) {
-		delete socket;
-		error = std::string("Could not connect to ") + host + ": "
-			+ strerror(status);
-		return false;
-	}
-	socket->SetTimeout(kTimeout);
-	fSocket = socket;
+	fTransport = transport;
 	fTls = tls;
 	fHost = host;
 	fPort = port;
@@ -102,7 +90,7 @@ bool
 HttpClient::_ReadMore(std::string& buffer)
 {
 	char chunk[16384];
-	ssize_t got = fSocket->Read(chunk, sizeof(chunk));
+	ssize_t got = fTransport->Read(chunk, sizeof(chunk));
 	if (got <= 0)
 		return false;
 	buffer.append(chunk, got);
@@ -117,7 +105,7 @@ HttpClient::_Exchange(const std::string& request, HttpResponse& response,
 	reusable = false;
 	size_t written = 0;
 	while (written < request.size()) {
-		ssize_t sent = fSocket->Write(request.data() + written,
+		ssize_t sent = fTransport->Write(request.data() + written,
 			request.size() - written);
 		if (sent <= 0)
 			return false;
@@ -263,7 +251,7 @@ HttpClient::Request(const std::string& method, const std::string& originalUrl,
 		// that shows up as a failed exchange, and deserves one fresh retry.
 		bool ok = false;
 		for (int attempt = 0; attempt < 2 && !ok; attempt++) {
-			bool wasOpen = fSocket != nullptr;
+			bool wasOpen = fTransport != nullptr;
 			if (!_Connect(tls, host, port, response.error))
 				return response;
 			bool reusable;

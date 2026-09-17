@@ -8,19 +8,20 @@ Bluesky 웹 앱과 같은 모습의 Haiku용 네이티브 Bluesky 클라이언�
 
 ## pkgman으로 설치
 
-32비트 x86 Haiku(x86_gcc2)에서:
+| Haiku | 명령 |
+| --- | --- |
+| 32비트 x86 (x86_gcc2) | `pkgman add-repo https://pkgman.rainygirl.com/x86_gcc2`<br>`pkgman install rbluesky_x86` |
+| x86_64 | `pkgman add-repo https://pkgman.rainygirl.com/x86_64`<br>`pkgman install rbluesky` |
+| arm64 | `pkgman add-repo http://pkgman.rainygirl.com/arm64`<br>`pkgman install rbluesky` |
 
-```sh
-pkgman add-repo https://pkgman.rainygirl.com/x86_gcc2
-pkgman install rbluesky_x86
-```
+네트워크 킷에 TLS가 없는 arm64 이미지에서는 OpenSSL(`libssl.so.3`)을 대신 써요.
+이미지가 1970년으로 부팅되면 먼저 시계를 맞추세요(`date -u MMDDhhmmYYYY`).
 
 설치 후 Deskbar -> Applications에서 **R Bluesky**를 실행하세요. 패키지에 Inter 글꼴이
 들어 있어요. 글자가 여전히 Noto Sans로 보이면 한 번 로그아웃하거나 재부팅하세요.
 
 `pkgman add-repo`가 `Operation not supported`로 실패하면 그 이미지의 네트워크 킷에
-TLS가 없는 거예요. `http://pkgman.rainygirl.com/x86_gcc2`를 쓰세요.
-R Bluesky 자체는 Bluesky에 접속하려면 TLS가 필요해요.
+TLS가 없는 거예요. 주소의 `https://`를 `http://`로 바꿔 쓰세요.
 
 ## 소스에서 설치
 

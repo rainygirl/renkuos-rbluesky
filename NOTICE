@@ -32,6 +32,13 @@ Bluesky and the butterfly logo are trademarks of Bluesky Social PBC. R Bluesky
 is an unofficial client and is not affiliated with or endorsed by Bluesky.
 
 ------------------------------------------------------------------------------
+stb_image 2.30 (https://github.com/nothings/stb)
+
+src/thirdparty/stb_image.h decodes JPEG/PNG/GIF on systems without image
+translators. Public domain, or MIT at your option:
+Copyright (c) 2017 Sean Barrett
+
+------------------------------------------------------------------------------
 Inter 4.1 (https://github.com/rsms/inter)
 
 fonts/Inter-Regular.ttf, Inter-SemiBold.ttf, Inter-Bold.ttf, Inter-Italic.ttf

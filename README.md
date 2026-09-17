@@ -8,19 +8,21 @@ A native Bluesky client for Haiku that looks like the Bluesky web app.
 
 ## Install with pkgman
 
-On 32-bit x86 Haiku (x86_gcc2):
+| Haiku | Commands |
+| --- | --- |
+| 32-bit x86 (x86_gcc2) | `pkgman add-repo https://pkgman.rainygirl.com/x86_gcc2`<br>`pkgman install rbluesky_x86` |
+| x86_64 | `pkgman add-repo https://pkgman.rainygirl.com/x86_64`<br>`pkgman install rbluesky` |
+| arm64 | `pkgman add-repo http://pkgman.rainygirl.com/arm64`<br>`pkgman install rbluesky` |
 
-```sh
-pkgman add-repo https://pkgman.rainygirl.com/x86_gcc2
-pkgman install rbluesky_x86
-```
+On arm64 images whose network kit has no TLS, R Bluesky uses OpenSSL
+(`libssl.so.3`) instead; set the clock first if the image boots in 1970
+(`date -u MMDDhhmmYYYY`).
 
 Then start **R Bluesky** from Deskbar -> Applications. The package includes the
 Inter font; if text still appears in Noto Sans, log out or reboot once.
 
 If `pkgman add-repo` fails with `Operation not supported`, the network kit of
-that image has no TLS; use `http://pkgman.rainygirl.com/x86_gcc2` instead.
-R Bluesky itself needs TLS to reach Bluesky.
+that image has no TLS; use `http://` instead of `https://` in the address.
 
 ## Install from source
 

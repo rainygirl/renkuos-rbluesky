@@ -8,19 +8,20 @@ Bluesky の Web アプリと同じ見た目の、Haiku 用ネイティブ Bluesk
 
 ## pkgman でインストール
 
-32 ビット x86 の Haiku(x86_gcc2)で:
+| Haiku | コマンド |
+| --- | --- |
+| 32 ビット x86 (x86_gcc2) | `pkgman add-repo https://pkgman.rainygirl.com/x86_gcc2`<br>`pkgman install rbluesky_x86` |
+| x86_64 | `pkgman add-repo https://pkgman.rainygirl.com/x86_64`<br>`pkgman install rbluesky` |
+| arm64 | `pkgman add-repo http://pkgman.rainygirl.com/arm64`<br>`pkgman install rbluesky` |
 
-```sh
-pkgman add-repo https://pkgman.rainygirl.com/x86_gcc2
-pkgman install rbluesky_x86
-```
+ネットワークキットに TLS がない arm64 イメージでは、代わりに OpenSSL(`libssl.so.3`)を使います。
+イメージが 1970 年で起動する場合は、先に時計を合わせてください(`date -u MMDDhhmmYYYY`)。
 
 インストール後、Deskbar -> Applications から **R Bluesky** を起動します。パッケージには
 Inter フォントが含まれています。文字が Noto Sans のままなら、一度ログアウトするか再起動してください。
 
 `pkgman add-repo` が `Operation not supported` で失敗する場合、そのイメージの
-ネットワークキットに TLS がありません。`http://pkgman.rainygirl.com/x86_gcc2` を使ってください。
-R Bluesky 自体は Bluesky への接続に TLS が必要です。
+ネットワークキットに TLS がありません。アドレスの `https://` を `http://` に変えてください。
 
 ## ソースからインストール
 

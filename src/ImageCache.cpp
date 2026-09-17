@@ -1,6 +1,7 @@
 #include "ImageCache.h"
 
 #include "Http.h"
+#include "StbImage.h"
 #include "Worker.h"
 
 #include <Bitmap.h>
@@ -10,6 +11,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 
 static const size_t kMaxBitmaps = 600;
@@ -183,7 +185,18 @@ ImageCache::_Load(const std::string& key, const std::string& url, int width,
 	if (data.empty()) {
 		if (tHttp == nullptr)
 			tHttp = new HttpClient;
-		HttpResponse response = tHttp->Request("GET", url);
+		// Without a format suffix the CDN may answer WebP, which needs a
+		// translator many systems lack; "@jpeg" asks for JPEG explicitly.
+		std::string fetchUrl = url;
+		if (fetchUrl.compare(0, 24, "https://cdn.bsky.app/img") == 0
+			&& fetchUrl.find('@', fetchUrl.rfind('/')) == std::string::npos)
+			fetchUrl += "@jpeg";
+		HttpResponse response = tHttp->Request("GET", fetchUrl);
+		if (getenv("RBLUESKY_DEBUG") != nullptr) {
+			fprintf(stderr, "image %s: status %d, %zu bytes, error '%s'\n",
+				url.c_str(), response.status, response.body.size(),
+				response.error.c_str());
+		}
 		if (response.status != 200 || response.body.empty()) {
 			std::lock_guard<std::recursive_mutex> lock(fLock);
 			fPending.erase(key);
@@ -207,8 +220,17 @@ ImageCache::_Load(const std::string& key, const std::string& url, int width,
 		}
 	}
 
-	BMemoryIO io(data.data(), data.size());
-	BBitmap* decoded = BTranslationUtils::GetBitmap(&io);
+	BBitmap* decoded = nullptr;
+	if (getenv("RBLUESKY_NO_TRANSLATORS") == nullptr) {
+		BMemoryIO io(data.data(), data.size());
+		decoded = BTranslationUtils::GetBitmap(&io);
+	}
+	// Systems without the JPEG/PNG translators still get their images.
+	if (decoded == nullptr)
+		decoded = DecodeWithStb(data);
+	if (getenv("RBLUESKY_DEBUG") != nullptr)
+		fprintf(stderr, "image %s: decoded %s\n", url.c_str(),
+			decoded != nullptr ? "yes" : "no");
 	if (decoded == nullptr) {
 		std::lock_guard<std::recursive_mutex> lock(fLock);
 		fPending.erase(key);

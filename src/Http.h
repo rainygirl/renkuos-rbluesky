@@ -5,7 +5,7 @@
 #include <utility>
 #include <vector>
 
-class BSocket;
+class Transport;
 
 struct HttpResponse {
 	int			status = 0;
@@ -17,10 +17,13 @@ struct HttpResponse {
 
 typedef std::vector<std::pair<std::string, std::string> > HttpHeaders;
 
-// One persistent HTTP/1.1 connection over BSecureSocket, reused across
-// requests to the same host. A TLS handshake costs close to a second on a
-// 1.33 GHz Atom, so keeping the socket open is most of what makes the app
-// feel responsive. Not thread safe: give each thread its own client.
+// One persistent HTTP/1.1 connection, reused across requests to the same host.
+// A TLS handshake costs close to a second on a 1.33 GHz Atom, so keeping the
+// socket open is most of what makes the app feel responsive. Not thread safe:
+// give each thread its own client.
+//
+// TLS goes through BSecureSocket. Where the network kit was built without
+// TLS (most arm64 images), it falls back to OpenSSL loaded at run time.
 class HttpClient {
 public:
 						HttpClient();
@@ -40,7 +43,7 @@ private:
 							HttpResponse& response, bool& reusable);
 	bool				_ReadMore(std::string& buffer);
 
-	BSocket*			fSocket;
+	Transport*			fTransport;
 	std::string			fHost;
 	int					fPort;
 	bool				fTls;
