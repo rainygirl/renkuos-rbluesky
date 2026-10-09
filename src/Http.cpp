@@ -183,7 +183,9 @@ HttpClient::_Exchange(const std::string& request, HttpResponse& response,
 				buffer.erase(0, 2);
 				break;
 			}
-			if (body.size() + size > kMaxBody)
+			// size comes from the server: compare without adding, so a
+			// huge value cannot wrap around the limit.
+			if (size > kMaxBody || size > kMaxBody - body.size())
 				return false;
 			while (buffer.size() < size + 2) {
 				if (!_ReadMore(buffer))
