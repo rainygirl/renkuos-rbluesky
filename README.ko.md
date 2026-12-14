@@ -50,4 +50,4 @@ R Bluesky의 일부는 AI 코딩 도구(Anthropic Claude)의 도움을 받아 �
 
 MIT. 아이콘과 디자인 토큰은 Bluesky social-app(MIT), 글꼴은 Inter(SIL OFL 1.1)입니다.
 [NOTICE](NOTICE)를 참고하십시오. Bluesky와 나비 로고는 Bluesky Social PBC의 상표이고, 이 앱은
-비공식 클라이언트입니다. 개발 기록은 [AGENTS.md](AGENTS.md)에 있습니다.
+비공식 클라이언트입니다.

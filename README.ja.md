@@ -50,4 +50,4 @@ R Bluesky の一部は AI コーディングツール (Anthropic の Claude) の
 
 MIT。アイコンとデザイントークンは Bluesky の social-app(MIT)、フォントは Inter(SIL OFL 1.1)です。
 [NOTICE](NOTICE) を参照してください。Bluesky と蝶のロゴは Bluesky Social PBC の商標で、
-このアプリは非公式クライアントです。開発メモは [AGENTS.md](AGENTS.md) にあります。
+このアプリは非公式クライアントです。

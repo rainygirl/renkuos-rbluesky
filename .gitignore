@@ -4,3 +4,5 @@ dist/
 __pycache__/
 *.o
 *.rsrc
+AGENTS.md
+AGENTS.ko.md

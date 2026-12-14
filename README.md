@@ -52,4 +52,3 @@ Parts of R Bluesky were developed with the assistance of AI coding tools
 MIT. Icons and design tokens come from Bluesky's social-app (MIT) and the font
 is Inter (SIL OFL 1.1); see [NOTICE](NOTICE). Bluesky and the butterfly logo
 are trademarks of Bluesky Social PBC; this is an unofficial client.
-Development notes are in [AGENTS.md](AGENTS.md).
